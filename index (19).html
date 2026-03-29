@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <p id="currentTime"></p>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Supermarket - Parikshit Garh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .poster-container {
+            aspect-ratio: 1 / 1.414;
+            /* A4 aspect ratio */
+        }
+
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(1px);
+        }
+
+        .modal-enter {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen py-8 px-4">
+
+    <!-- Poster Card -->
+    <div
+        class="relative w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden poster-container flex flex-col bg-gray-200">
+
+        <!-- Dynamic AI Background -->
+        <div id="poster-bg-overlay"
+            class="absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"></div>
+
+        <!-- Loading Indicator -->
+        <div id="bg-loading" class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-gray-100">
+            <div class="animate-spin rounded-full h-12 w-12 border-4 border-green-200 border-t-green-600 mb-3"></div>
+            <span class="text-green-800 font-medium text-center px-4">Generating family shopping scene...</span>
+        </div>
+
+        <!-- Glass Overlay -->
+        <div class="absolute inset-0 z-0 glass-overlay"></div>
+
+        <!-- Content Wrapper -->
+        <div class="relative z-10 flex flex-col h-full">
+
+            <!-- Header Section -->
+            <div class="pt-10 px-8 text-center">
+                <div
+                    class="inline-block bg-green-600 text-white font-bold px-4 py-1 rounded-full text-sm mb-4 uppercase tracking-widest shadow-md">
+                    Parikshit Garh's Favorite
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-2">
+                    GRAND <br>
+                    <span class="text-green-700">SUPERMARKET</span>
+                </h1>
+                <p class="text-gray-800 text-lg font-semibold mt-2 bg-white/40 inline-block px-4 py-1 rounded-lg">
+                    Quality You Can Trust, Prices You Will Love!
+                </p>
+            </div>
+
+            <!-- Highlight Grid (Interactive) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-8 mt-8">
+                <div onclick="openCatalog('produce')"
+                    class="bg-white/80 hover:bg-white rounded-2xl p-4 text-center shadow-md border border-white hover:scale-105 transition-all cursor-pointer group">
+                    <i class="fa-solid fa-apple-whole text-3xl text-orange-500 mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm">Fresh Produce</h3>
+                    <span class="text-[10px] text-green-600 font-bold uppercase">View All</span>
+                </div>
+                <div onclick="openCatalog('beverages')"
+                    class="bg-white/80 hover:bg-white rounded-2xl p-4 text-center shadow-md border border-white hover:scale-105 transition-all cursor-pointer group">
+                    <i class="fa-solid fa-bottle-water text-3xl text-blue-500 mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm">Beverages</h3>
+                    <span class="text-[10px] text-green-600 font-bold uppercase">View All</span>
+                </div>
+                <div onclick="openCatalog('dairy')"
+                    class="bg-white/80 hover:bg-white rounded-2xl p-4 text-center shadow-md border border-white hover:scale-105 transition-all cursor-pointer group">
+                    <i class="fa-solid fa-cheese text-3xl text-yellow-500 mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm">Dairy & Bakery</h3>
+                    <span class="text-[10px] text-green-600 font-bold uppercase">View All</span>
+                </div>
+                <div onclick="openCatalog('household')"
+                    class="bg-white/80 hover:bg-white rounded-2xl p-4 text-center shadow-md border border-white hover:scale-105 transition-all cursor-pointer group">
+                    <i class="fa-solid fa-pump-soap text-3xl text-purple-500 mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm">Household</h3>
+                    <span class="text-[10px] text-green-600 font-bold uppercase">View All</span>
+                </div>
+            </div>
+
+            <!-- Promo Banner -->
+            <div
+                class="bg-gradient-to-r from-green-600 to-emerald-700 mx-8 mt-6 rounded-2xl p-6 text-white text-center shadow-xl relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-0 w-full h-full bg-white opacity-10 blur-2xl rounded-full scale-150 transform -translate-y-1/2">
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold relative z-10 mb-1 italic">"Offers on everyday items to 20%"
+                </h2>
+                <p class="text-green-50 relative z-10 font-medium tracking-wide mb-2">ALL TIME • ALL DAY • EVERY DAY</p>
+                <a href="https://wa.me/918006271000?text=I%20want%20to%20know%20about%20the%20everyday%20OFFERS"
+                    target="_blank"
+                    class="relative z-10 inline-flex items-center gap-2 bg-white/20 px-4 py-1 rounded-full border border-white/30 backdrop-blur-sm hover:bg-white/30 transition-all cursor-pointer">
+                    <i class="fa-brands fa-whatsapp font-bold"></i>
+                    <span class="text-sm font-bold">WhatsApp "OFFERS" to 8006271000</span>
+                </a>
+            </div>
+
+            <!-- Spacer -->
+            <div class="flex-grow"></div>
+
+            <!-- Map and Footer Section -->
+            <div class="bg-white/95 mt-6 pb-8 pt-6 px-8 border-t border-gray-200 relative z-10 rounded-b-3xl">
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+
+                    <!-- Map Container -->
+                    <div class="w-full md:w-1/2 rounded-xl overflow-hidden shadow-lg border-4 border-white bg-gray-200"
+                        style="height: 180px;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6980.057783595599!2d77.93818439697266!3d28.986514859853223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390b8759cf5dac49%3A0xbd43b6761697965c!2sGRAND%20SUPERMARKET%20PARIKSHIT%20GARH!5e0!3m2!1sen!2sin!4v1774792583500!5m2!1sen!2sin"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <!-- Contact & Timings -->
+                    <div class="w-full md:w-1/2 flex flex-col justify-center space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-green-100 p-2 rounded-lg text-green-700"><i
+                                    class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4 class="text-gray-500 uppercase text-[10px] font-bold tracking-wider">Our Location
+                                </h4>
+                                <p class="text-gray-800 font-bold text-sm leading-tight">Grand Supermarket, Main Road,
+                                    Parikshit Garh, UP</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-700"><i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-500 uppercase text-[10px] font-bold tracking-wider">Store Timings
+                                </h4>
+                                <p class="text-gray-800 font-bold text-sm leading-tight">8:00 AM - 9:00 PM (All Days)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="https://wa.me/918006271000?text=Hello%20Grand%20Supermarket!%20I%20would%20like%20to%20order%20groceries."
+                                target="_blank"
+                                class="bg-green-600 text-white py-2.5 rounded-xl font-bold text-sm hover:bg-green-700 transition-colors shadow-md flex items-center justify-center gap-1.5 text-center">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                            </a>
+                            <a href="https://maps.app.goo.gl/HJKb6JQ1YccJetbH6" target="_blank"
+                                class="bg-gray-900 text-white py-2.5 rounded-xl font-bold text-sm hover:bg-black transition-colors shadow-md flex items-center justify-center gap-1.5 text-center">
+                                <i class="fa-solid fa-location-arrow"></i> Map
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Modal -->
+    <div id="catalog-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl modal-enter">
+            <div id="modal-header" class="p-6 text-white flex justify-between items-center">
+                <h2 id="modal-title" class="text-2xl font-bold">Category Title</h2>
+                <button onclick="closeCatalog()"
+                    class="bg-white/20 hover:bg-white/40 p-2 rounded-full transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 max-h-[60vh] overflow-y-auto">
+                <!-- Products will be injected here -->
+            </div>
+            <div class="p-4 bg-gray-50 border-t text-center">
+                <p class="text-sm text-green-700 font-bold italic">Home delivery will be available soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const catalogData = {
+            produce: {
+                title: "Fresh Indian Produce",
+                color: "bg-orange-500",
+                items: [
+                    { name: "Farm Fresh Alphonso Mangoes", price: "Seasonal" },
+                    { name: "Organic Desi Tomatoes", price: "Best Price" },
+                    { name: "Fresh Cauliflower & Peas", price: "Daily Arrival" },
+                    { name: "Green Chilies & Ginger", price: "Fresh Stock" },
+                    { name: "Seasonal Local Fruits", price: "Upto 10% Off" }
+                ]
+            },
+            beverages: {
+                title: "Indian Beverages",
+                color: "bg-blue-500",
+                items: [
+                    { name: "Frooti / Maaza Mango Drink", price: "Family Pack" },
+                    { name: "Paper Boat Aam Panna", price: "Traditional Taste" },
+                    { name: "Amul Kool / Lassi", price: "Chilled" },
+                    { name: "Red Label / Tata Tea", price: "Everyday Low Price" },
+                    { name: "Bru / Nescafe Coffee", price: "Value Packs" }
+                ]
+            },
+            dairy: {
+                title: "Dairy & Bakery",
+                color: "bg-yellow-500",
+                items: [
+                    { name: "Amul Butter & Cheese", price: "Always Stocked" },
+                    { name: "Fresh Paneer (Cottage Cheese)", price: "Daily Fresh" },
+                    { name: "Mother Dairy Milk", price: "All Variants" },
+                    { name: "Eggless Fruit Cakes", price: "Freshly Baked" },
+                    { name: "Local Rusk & Biscuits", price: "Tea Time Special" }
+                ]
+            },
+            household: {
+                title: "Household Essentials",
+                color: "bg-purple-500",
+                items: [
+                    { name: "Surf Excel / Ariel Detergent", price: "20% Off" },
+                    { name: "Vim Bar / Liquid", price: "Combo Packs" },
+                    { name: "Dettol / Lifebuoy Soaps", price: "Value Bundles" },
+                    { name: "Pooja Essentials & Agarbatti", price: "Pure Quality" },
+                    { name: "Floor Cleaners & Harpic", price: "Stock Up & Save" }
+                ]
+            }
+        };
+
+        function openCatalog(category) {
+            const data = catalogData[category];
+            const modal = document.getElementById('catalog-modal');
+            const title = document.getElementById('modal-title');
+            const header = document.getElementById('modal-header');
+            const body = document.getElementById('modal-body');
+
+            title.innerText = data.title;
+            header.className = `p-6 text-white flex justify-between items-center ${data.color}`;
+
+            body.innerHTML = data.items.map(item => `
+            <div class="flex justify-between items-center py-3 border-b border-gray-100 last:border-0">
+                <span class="font-semibold text-gray-800">${item.name}</span>
+                <span class="text-green-600 font-bold text-sm bg-green-50 px-2 py-1 rounded">${item.price}</span>
+            </div>
+        `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCatalog() {
+            const modal = document.getElementById('catalog-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        const generateBackground = async () => {
+            const apiKey = "";
+            const promptText = "A warm, high-quality, ultra-realistic photo of a happy family shopping together in a modern supermarket. A young girl and a slightly older boy are walking with their parents. The children are smiling and placing colorful items into a shopping cart. Bright, inviting store environment with clean aisles and warm lighting. 8k resolution, cinematic look.";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: { prompt: promptText },
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+
+                const result = await response.json();
+                if (result.predictions && result.predictions[0]) {
+                    const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    const bgElement = document.getElementById('poster-bg-overlay');
+                    bgElement.style.backgroundImage = `url(${imageUrl})`;
+                    bgElement.style.opacity = '1';
+                    document.getElementById('bg-loading').style.display = 'none';
+                } else {
+                    throw new Error('No image');
+                }
+            } catch (error) {
+                const bgElement = document.getElementById('poster-bg-overlay');
+                bgElement.style.backgroundImage = `url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80')`;
+                bgElement.style.opacity = '1';
+                document.getElementById('bg-loading').style.display = 'none';
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', generateBackground);
+    </script>
+</body>
+
+</html>
